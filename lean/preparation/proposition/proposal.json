@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q>2$ be real and let $W$ have probability density $f_W$ on $(0,\\infty)$ satisfying the assumptions below.",
+      "id": "parameter-and-law",
+      "lean_fragment": "  ∀ (q : ℝ), 2 < q → ∀ f : ℝ → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\mu_n=\\int_0^\\infty w^n f_W(w)\\,dw.$$",
+      "id": "moments",
+      "lean_fragment": "    let moment : ℕ → ℝ := fun n =>\n      MeasureTheory.integral MeasureTheory.volume (fun w : ℝ => w ^ n * f w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F_0(t)=\\frac{1}{\\mu_1}\\int_0^\\infty w\\,\\frac{e^{tw}-1}{e^{tw}+q-1} f_W(w)\\,dw.$$",
+      "id": "order-parameter",
+      "lean_fragment": "    let orderParameter : ℝ → ℝ := fun t =>\n      MeasureTheory.integral MeasureTheory.volume\n        (fun w : ℝ => w * ((Real.exp (t * w) - 1) / (Real.exp (t * w) + q - 1)) * f w) /\n        moment 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$K(t)=\\frac{1}{\\mu_1}\\int_0^\\infty \\log\\!\\left(\\frac{e^{tw}+q-1}{q}\\right) f_W(w)\\,dw-\\frac{q-1}{2q}\\,t F_0(t)-\\frac{t}{q}.$$",
+      "id": "criticality-function",
+      "lean_fragment": "    let criticality : ℝ → ℝ := fun t =>\n      MeasureTheory.integral MeasureTheory.volume\n        (fun w : ℝ => Real.log ((Real.exp (t * w) + q - 1) / q) * f w) /\n        moment 1 - (q - 1) / (2 * q) * t * orderParameter t - t / q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the common density domain of the paired moment proposal. The density is nonnegative, has total mass $\\mu_0=1$, and has finite fourth moment $\\mu_4$. In particular its second moment is finite and $\\mu_1>0$.",
+      "id": "density-and-integrability",
+      "lean_fragment": "    MeasureTheory.Integrable f →\n    (∀ w : ℝ, 0 ≤ f w) →\n    (∀ w : ℝ, w ≤ 0 → f w = 0) →\n    moment 0 = 1 →\n    MeasureTheory.Integrable (fun w : ℝ => w ^ (4 : ℕ) * f w) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume there is an $s>0$ such that $F_0''(s)=0$, $F_0''(t)>0$ for every $0\\le t<s$, and $F_0''(t)<0$ for every $t>s$.",
+      "id": "curvature",
+      "lean_fragment": "    (∃ s : ℝ, 0 < s ∧\n      iteratedDeriv 2 orderParameter s = 0 ∧\n      (∀ t : ℝ, 0 ≤ t → t < s → 0 < iteratedDeriv 2 orderParameter t) ∧\n      (∀ t : ℝ, s < t → iteratedDeriv 2 orderParameter t < 0)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $t_c>0$ be the unique positive zero of $K$.",
+      "id": "unique-positive-root",
+      "lean_fragment": "    (∃! t : ℝ, 0 < t ∧ criticality t = 0) →\n    ∀ t : ℝ, 0 < t → criticality t = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$t_c<2\\frac{\\mu_0}{\\mu_1}\\log(q-1).$$",
+      "id": "strict-upper-bound",
+      "lean_fragment": "      t < 2 * (moment 0 / moment 1) * Real.log (q - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-70a9b2b111094bd8d4efe200eb1af2a2ba7b0703",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states the strict upper bound for positive weight densities in the common finite fourth-moment domain, with the curvature and unique positive-root conditions made explicit.",
+      "credit": "A. J. E. M. Janssen proposed the general-density upper bound in Section Six, Equation Eighty-six, after a limited numerical exploration. Section Five proves the corresponding bound for Pareto weights.",
+      "motivation": "An upper bound in terms of the mean vertex weight and the state parameter would locate the transition in the zero-field annealed Potts model without solving for the zero of the criticality function.",
+      "statement": "Let $q>2$ be real and let $W$ have probability density $f_W$ on $(0,\\infty)$ satisfying the assumptions below. The moment $\\mu_n$ is given by the first formula for each nonnegative integer $n$ for which it is finite. The next two formulas define the order parameter and criticality function of the zero-field annealed Potts model for $t\\ge 0$.\n\n$$\\mu_n=\\int_0^\\infty w^n f_W(w)\\,dw.$$\n\n$$F_0(t)=\\frac{1}{\\mu_1}\\int_0^\\infty w\\,\\frac{e^{tw}-1}{e^{tw}+q-1} f_W(w)\\,dw.$$\n\n$$K(t)=\\frac{1}{\\mu_1}\\int_0^\\infty \\log\\!\\left(\\frac{e^{tw}+q-1}{q}\\right) f_W(w)\\,dw-\\frac{q-1}{2q}\\,t F_0(t)-\\frac{t}{q}.$$\n\nLet $t_c>0$ be the unique positive zero of $K$. Does the following strict inequality hold for every such $q$ and $f_W$?\n\n$$t_c<2\\frac{\\mu_0}{\\mu_1}\\log(q-1).$$",
+      "title": "A moment upper bound for the annealed Potts critical parameter"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题在双侧不等式的共同有限四阶矩范围内陈述正权重密度的严格上界，并明确写出曲率条件和唯一正零点条件。",
+      "credit": "A. J. E. M. Janssen 根据有限的数值探索，在第六节式八十六提出一般密度下的上界。他在第五节证明了帕累托权重情形的相应上界。",
+      "motivation": "若能仅凭顶点权重的均值和状态参数给出上界，就可以在零外场退火 Potts 模型中约束相变位置，无需求解临界性函数的零点。",
+      "statement": "设 $q>2$ 为实数，且 $W$ 在 $(0,\\infty)$ 上具有满足下列假设的概率密度 $f_W$。对每个使积分有限的非负整数 $n$，第一个式子定义矩 $\\mu_n$。后两个式子给出零外场退火 Potts 模型在 $t\\ge 0$ 时的序参量与临界性函数。\n\n$$\\mu_n=\\int_0^\\infty w^n f_W(w)\\,dw.$$\n\n$$F_0(t)=\\frac{1}{\\mu_1}\\int_0^\\infty w\\,\\frac{e^{tw}-1}{e^{tw}+q-1} f_W(w)\\,dw.$$\n\n$$K(t)=\\frac{1}{\\mu_1}\\int_0^\\infty \\log\\!\\left(\\frac{e^{tw}+q-1}{q}\\right) f_W(w)\\,dw-\\frac{q-1}{2q}\\,t F_0(t)-\\frac{t}{q}.$$\n\n设 $t_c>0$ 是 $K$ 的唯一正零点。下列严格不等式是否对所有这样的 $q$ 和 $f_W$ 成立？\n\n$$t_c<2\\frac{\\mu_0}{\\mu_1}\\log(q-1).$$",
+      "title": "一般顶点权重密度下退火 Potts 模型临界参数的矩上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-211800-2C54-JanssenAnnealedPottsMomentUpperBound",
+  "review_scope": {
+    "boundary_cases": "The strict threshold excludes state parameter two. The curvature condition includes the zero input and explicitly sets the second derivative to zero at the positive inflection point. The homogeneous point mass is excluded by the density requirement.",
+    "correspondence": {
+      "conclusion": "The unique positive criticality zero is strictly less than twice the zeroth-to-first moment ratio times the natural logarithm of the state parameter minus one.",
+      "correspondence": "The support convention makes whole-line integrals equivalent to those over positive weights. The Lean statement records the unique positive zero explicitly and asserts the same bound under the listed hypotheses.",
+      "definitions": "The moments are those of Equation Eighty-seven. The zero-field order parameter and criticality function are those of Equations One and Six, expressed as normalized Lebesgue integrals.",
+      "hypotheses": "The state parameter exceeds two. Positive weights have a nonnegative normalized density with finite fourth moment. The full curvature condition and the positive-root characterization come from Section One.",
+      "reviewer": "site-review-OVCsZDezjjycN2MJeXBBbIMSd1Fsj3gSHlgk50fuzhQ",
+      "scope": "The right inequality is separately meaningful on the common finite-moment domain of the paired display. The proof of the Pareto specialization in Section Five covers a particular family of densities.",
+      "source_statement": "Section Six, page seventeen of the fixed third version, proposes the strict general-density upper bound as the right inequality in Equation Eighty-six."
+    },
+    "dependencies": "The formulation relies on the moment definition on page seventeen, the zero-field definitions and transition characterization in Section One, and the density convention used to express expectations as integrals.",
+    "domains": "The state parameter and transition parameter are real. The weight law has a Lebesgue density on the positive reals, and the moment index is a natural number.",
+    "nonvacuity": "The paper’s Pareto examples with exponent six have finite fourth moment and satisfy the stated curvature and positive-root conditions. Appendix B evaluates the transition parameter for one such exponent and state parameter six.",
+    "preparer": "site-publication-70a9b2b111094bd8d4efe200eb1af2a2ba7b0703",
+    "reviewer": "site-review-OVCsZDezjjycN2MJeXBBbIMSd1Fsj3gSHlgk50fuzhQ",
+    "source_sha256": "84cc187cdb3152f56c3ad450e4bf972d119c539e4ebd21ce113ef0b9745cfba1",
+    "target_digest": "85ff88f2327fdfd67b98706721095ae3c8a5dc7c6b399cba533df4e725cfad44"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. J. E. M. Janssen"
+    ],
+    "locator": "Section Six, page seventeen, the right-hand inequality in Equation Eighty-six",
+    "path": "README.md",
+    "prior_credit": "A. J. E. M. Janssen proposed the upper inequality for other weight densities after reporting a limited numerical exploration.",
+    "revision": "70a9b2b111094bd8d4efe200eb1af2a2ba7b0703",
+    "sha256": "84cc187cdb3152f56c3ad450e4bf972d119c539e4ebd21ce113ef0b9745cfba1"
+  },
+  "source_digest": "84cc187cdb3152f56c3ad450e4bf972d119c539e4ebd21ce113ef0b9745cfba1",
+  "sources": {
+    "README.md": {
+      "sha256": "84cc187cdb3152f56c3ad450e4bf972d119c539e4ebd21ce113ef0b9745cfba1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (q : ℝ), 2 < q → ∀ f : ℝ → ℝ,\n    let moment : ℕ → ℝ := fun n =>\n      MeasureTheory.integral MeasureTheory.volume (fun w : ℝ => w ^ n * f w)\n    let orderParameter : ℝ → ℝ := fun t =>\n      MeasureTheory.integral MeasureTheory.volume\n        (fun w : ℝ => w * ((Real.exp (t * w) - 1) / (Real.exp (t * w) + q - 1)) * f w) /\n        moment 1\n    let criticality : ℝ → ℝ := fun t =>\n      MeasureTheory.integral MeasureTheory.volume\n        (fun w : ℝ => Real.log ((Real.exp (t * w) + q - 1) / q) * f w) /\n        moment 1 - (q - 1) / (2 * q) * t * orderParameter t - t / q\n    MeasureTheory.Integrable f →\n    (∀ w : ℝ, 0 ≤ f w) →\n    (∀ w : ℝ, w ≤ 0 → f w = 0) →\n    moment 0 = 1 →\n    MeasureTheory.Integrable (fun w : ℝ => w ^ (4 : ℕ) * f w) →\n    (∃ s : ℝ, 0 < s ∧\n      iteratedDeriv 2 orderParameter s = 0 ∧\n      (∀ t : ℝ, 0 ≤ t → t < s → 0 < iteratedDeriv 2 orderParameter t) ∧\n      (∀ t : ℝ, s < t → iteratedDeriv 2 orderParameter t < 0)) →\n    (∃! t : ℝ, 0 < t ∧ criticality t = 0) →\n    ∀ t : ℝ, 0 < t → criticality t = 0 →\n      t < 2 * (moment 0 / moment 1) * Real.log (q - 1)\n",
+    "state": "preparing",
+    "target_digest": "85ff88f2327fdfd67b98706721095ae3c8a5dc7c6b399cba533df4e725cfad44"
+  },
+  "target_id": "proposition"
+}
