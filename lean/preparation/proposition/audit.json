@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The real parameter includes nonintegral values above two, and the strict lower threshold excludes two itself.",
+      "clause": "parameter-and-law",
+      "conclusion": "The final bound is uniform in the state parameter and density across the domain stated in the manuscript.",
+      "definitions": "The law of the positive vertex weight is represented by its density on the real line, extended by zero outside the positive half-line.",
+      "dependencies": "The paper develops the model in zero external field. The specialized order parameter and criticality definitions encode that setting.",
+      "hypotheses": "The state parameter must be strictly larger than two and the density is subject to the normalization, moment and transition hypotheses below.",
+      "nonvacuity": "The source discusses admissible Pareto densities, including exponent six, and gives concrete evaluations with state parameter six.",
+      "quantifiers": "Lean takes every real state parameter above two and then every real density function subject to the later implications.",
+      "scope_and_credit": "Janssen explicitly states the real threshold in Equation Eighty-six and proposes extending the bound to other densities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Normalization makes the zero moment one. Positive weights and unit mass make the finite first moment strictly positive.",
+      "clause": "moments",
+      "conclusion": "The zero and first moments in the claimed bound are the total mass and the mean of the same weight law.",
+      "definitions": "The Lean moment integrates the weight to the chosen natural power times the density against Lebesgue measure.",
+      "dependencies": "The totalized Lean integral agrees with the usual integral for every integrable moment used in the proposition.",
+      "hypotheses": "The support restriction permits replacing the integral over positive weights by an integral over the whole real line.",
+      "nonvacuity": "Density integrability and the finite fourth moment guarantee finiteness at each integer index from zero through four, including both used by the upper bound.",
+      "quantifiers": "The moment is indexed by natural numbers as in the manuscript, independently of the real state parameter and root.",
+      "scope_and_credit": "Janssen defines the moments in Equation Eighty-seven immediately after the paired conjectural bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the numerator of the exponential fraction vanishes. At nonnegative inputs the fraction lies between zero and one.",
+      "clause": "order-parameter",
+      "conclusion": "The same size-biased order parameter supplies the curvature hypothesis and the order parameter term in the criticality function.",
+      "definitions": "Lean integrates the weight times the exponential fraction against the density and divides by the first moment.",
+      "dependencies": "The moments and the zero extension of the density identify the normalized Lebesgue integral with the expectation in the paper.",
+      "hypotheses": "The first moment is positive and finite, and the exponential plus the state parameter minus one is strictly positive.",
+      "nonvacuity": "The absolute value of the weighted integrand for nonnegative inputs is bounded by the integrable first-moment integrand.",
+      "quantifiers": "The order parameter is defined pointwise in the real input and the source uses it for nonnegative inputs.",
+      "scope_and_credit": "This definition instantiates Equation One of Janssen in zero external field for a random weight with a density.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero input gives a zero of the criticality function. The separate positivity test excludes that zero from the transition root.",
+      "clause": "criticality-function",
+      "conclusion": "The function whose positive zero enters the bound includes exactly the coefficient and the two subtraction terms of Equation Six.",
+      "definitions": "Lean takes the normalized logarithmic expectation and subtracts both the order parameter term and the input divided by the state parameter.",
+      "dependencies": "The expression uses the previously defined order parameter and first moment and encodes the elimination of the stationarity parameter.",
+      "hypotheses": "A positive first moment and state parameter greater than two make the normalizing denominator and the logarithm argument positive.",
+      "nonvacuity": "At nonnegative input and positive weight, the logarithm is nonnegative and bounded above by the input times the weight.",
+      "quantifiers": "The criticality function is defined pointwise on the reals and the root condition uses its restriction to positive inputs.",
+      "scope_and_credit": "Janssen states Equation Six and relates its positive root to the critical inverse temperature in Equation Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero extension at the single endpoint preserves the probability law. A point mass at a positive weight is outside the density domain.",
+      "clause": "density-and-integrability",
+      "conclusion": "Finite lower moments and a strictly positive mean follow from probability normalization, positive support and fourth-moment integrability.",
+      "definitions": "Lean uses an everywhere nonnegative Lebesgue-integrable density that vanishes at nonpositive weights and has zeroth moment one.",
+      "dependencies": "On positive weights each of the first three powers is bounded by one plus the fourth power, giving the lower-moment integrability.",
+      "hypotheses": "The product of the fourth power with the density is integrable. This is the common finite-moment domain adopted for the paired display.",
+      "nonvacuity": "A Pareto probability density with exponent six lies in this domain because its fourth-moment integrand decays as the inverse square of the weight.",
+      "quantifiers": "The integrability and mass conditions are imposed on each universally quantified density, with nonnegativity and support checked at every weight.",
+      "scope_and_credit": "The density and moment formulas are Janssen’s. The finite fourth moment makes the chosen common real-valued reading of the paired display explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The left interval includes zero and excludes the inflection point. The separate equality addresses that point explicitly.",
+      "clause": "curvature",
+      "conclusion": "The three conditions together encode the unique positive change of curvature stated in the source introduction.",
+      "definitions": "The second iterated derivative is the second derivative of the order parameter already defined from the same density and state parameter.",
+      "dependencies": "The ordinary real extension of the order parameter uses the same formula. The finite moments control differentiability at the zero endpoint.",
+      "hypotheses": "The derivative is positive from zero up to the inflection location, zero there, and strictly negative at every later input.",
+      "nonvacuity": "The source discusses densities in its Pareto family that satisfy the standing curvature condition, including the finite fourth-moment case of exponent six.",
+      "quantifiers": "Lean requires existence of a positive inflection location and checks the strict signs for every input in the stated intervals.",
+      "scope_and_credit": "The full sign condition is stated directly after Equation One by Janssen and applies to the setup for the positive transition root.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root at zero of the criticality function is excluded even though both the source and the Lean function can be evaluated there.",
+      "clause": "unique-positive-root",
+      "conclusion": "The universal quantifier over inputs satisfying the root predicate selects precisely the unique transition parameter.",
+      "definitions": "The transition parameter is the unique positive zero of the criticality function with the stated density and state parameter.",
+      "dependencies": "The positive-root characterization follows Equation Six in Section One, with the signs on the two sides recorded in Equation Fourteen.",
+      "hypotheses": "The frozen implication records positive-root existence and uniqueness explicitly, which the source derives in the standing curvature setting.",
+      "nonvacuity": "The source characterizes the positive root for its admissible Pareto family and evaluates it in the exponent-six example.",
+      "quantifiers": "Lean explicitly assumes there exists exactly one positive real input with criticality value zero and then takes any such input.",
+      "scope_and_credit": "Janssen gives this characterization and cites the underlying model theorem for the existence and uniqueness statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is excluded. The homogeneous point mass is a limiting example from Section Eight and lies outside the density hypothesis.",
+      "clause": "strict-upper-bound",
+      "conclusion": "The Lean comparison is strict and places the transition parameter below the moment expression, with the zeroth moment in the numerator.",
+      "definitions": "The bound uses twice the ratio of total mass to mean weight multiplied by the natural logarithm of the state parameter minus one.",
+      "dependencies": "The right side uses the moment definition in Equation Eighty-seven and the root characterization following Equation Six.",
+      "hypotheses": "The mean is finite and positive, the logarithm argument is greater than one, and the input is a positive criticality zero.",
+      "nonvacuity": "Section Five supplies the corresponding strict estimate for the Pareto family, including cases with finite fourth moment in the frozen domain.",
+      "quantifiers": "The inequality is asserted at the unique positive root for every admissible real state parameter and every admissible density.",
+      "scope_and_credit": "This is the independently decidable right inequality of Janssen’s Equation Eighty-six for general densities. The Pareto specialization is Equation Sixty-two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f87e740333c52579738525ba640bcc3425fc52c8172391cd000f0c58e90be1f2",
+  "repository": "lean4human/L4H-20261211-211800-2C54-JanssenAnnealedPottsMomentUpperBound",
+  "reviewer_operation": "site-review-OVCsZDezjjycN2MJeXBBbIMSd1Fsj3gSHlgk50fuzhQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses cover the real parameter and density, all three definitions, the full moment and curvature hypotheses, the unique positive root, and the strict direction and moment ratio of the right inequality in Equation Eighty-six. The frozen statement uses the common finite-moment domain of the source display. The left inequality is separately registered and the Pareto-only estimates and homogeneous equality have their own source locations.",
+  "source_digest": "84cc187cdb3152f56c3ad450e4bf972d119c539e4ebd21ce113ef0b9745cfba1",
+  "target_id": "proposition"
+}
