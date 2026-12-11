@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-211800-2C54-JanssenAnnealedPottsMomentUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $q>2$ be real and let $W$ have probability density $f_W$ on $(0,\\infty)$ satisfying the assumptions below. The moment $\\mu_n$ is given by the first formula for each nonnegative integer $n$ for which it is finite. The next two formulas define the order parameter and criticality function of the zero-field annealed Potts model for $t\\ge 0$.\n\n$$\\mu_n=\\int_0^\\infty w^n f_W(w)\\,dw.$$\n\n$$F_0(t)=\\frac{1}{\\mu_1}\\int_0^\\infty w\\,\\frac{e^{tw}-1}{e^{tw}+q-1} f_W(w)\\,dw.$$\n\n$$K(t)=\\frac{1}{\\mu_1}\\int_0^\\infty \\log\\!\\left(\\frac{e^{tw}+q-1}{q}\\right) f_W(w)\\,dw-\\frac{q-1}{2q}\\,t F_0(t)-\\frac{t}{q}.$$\n\nLet $t_c>0$ be the unique positive zero of $K$. Does the following strict inequality hold for every such $q$ and $f_W$?\n\n$$t_c<2\\frac{\\mu_0}{\\mu_1}\\log(q-1).$$",
+          "title": "A moment upper bound for the annealed Potts critical parameter",
+          "value": "The inequality bounds the transition parameter using only the mean vertex weight and the model parameter."
+        },
+        "zh": {
+          "statement": "设 $q>2$ 为实数，且 $W$ 在 $(0,\\infty)$ 上具有满足下列假设的概率密度 $f_W$。对每个使积分有限的非负整数 $n$，第一个式子定义矩 $\\mu_n$。后两个式子给出零外场退火 Potts 模型在 $t\\ge 0$ 时的序参量与临界性函数。\n\n$$\\mu_n=\\int_0^\\infty w^n f_W(w)\\,dw.$$\n\n$$F_0(t)=\\frac{1}{\\mu_1}\\int_0^\\infty w\\,\\frac{e^{tw}-1}{e^{tw}+q-1} f_W(w)\\,dw.$$\n\n$$K(t)=\\frac{1}{\\mu_1}\\int_0^\\infty \\log\\!\\left(\\frac{e^{tw}+q-1}{q}\\right) f_W(w)\\,dw-\\frac{q-1}{2q}\\,t F_0(t)-\\frac{t}{q}.$$\n\n设 $t_c>0$ 是 $K$ 的唯一正零点。下列严格不等式是否对所有这样的 $q$ 和 $f_W$ 成立？\n\n$$t_c<2\\frac{\\mu_0}{\\mu_1}\\log(q-1).$$",
+          "title": "一般顶点权重密度下退火 Potts 模型临界参数的矩上界",
+          "value": "该不等式仅借助顶点权重的均值和模型参数就能给出相变参数的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. J. E. M. Janssen"
+        ],
+        "locator": "Section Six, page seventeen, the right-hand inequality in Equation Eighty-six",
+        "path": "README.md",
+        "prior_credit": "A. J. E. M. Janssen proposed the upper inequality for other weight densities after reporting a limited numerical exploration.",
+        "revision": "70a9b2b111094bd8d4efe200eb1af2a2ba7b0703",
+        "sha256": "84cc187cdb3152f56c3ad450e4bf972d119c539e4ebd21ce113ef0b9745cfba1"
+      },
+      "state": "preparing",
+      "target_digest": "85ff88f2327fdfd67b98706721095ae3c8a5dc7c6b399cba533df4e725cfad44"
+    }
+  }
 }
