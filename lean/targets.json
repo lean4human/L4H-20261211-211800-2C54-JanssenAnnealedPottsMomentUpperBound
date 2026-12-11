@@ -24,6 +24,30 @@
           "value": "该不等式仅借助顶点权重的均值和模型参数就能给出相变参数的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict threshold excludes state parameter two. The curvature condition includes the zero input and explicitly sets the second derivative to zero at the positive inflection point. The homogeneous point mass is excluded by the density requirement.",
+        "correspondence": {
+          "conclusion": "The unique positive criticality zero is strictly less than twice the zeroth-to-first moment ratio times the natural logarithm of the state parameter minus one.",
+          "correspondence": "The support convention makes whole-line integrals equivalent to those over positive weights. The Lean statement records the unique positive zero explicitly and asserts the same bound under the listed hypotheses.",
+          "definitions": "The moments are those of Equation Eighty-seven. The zero-field order parameter and criticality function are those of Equations One and Six, expressed as normalized Lebesgue integrals.",
+          "hypotheses": "The state parameter exceeds two. Positive weights have a nonnegative normalized density with finite fourth moment. The full curvature condition and the positive-root characterization come from Section One.",
+          "reviewer": "site-review-OVCsZDezjjycN2MJeXBBbIMSd1Fsj3gSHlgk50fuzhQ",
+          "scope": "The right inequality is separately meaningful on the common finite-moment domain of the paired display. The proof of the Pareto specialization in Section Five covers a particular family of densities.",
+          "source_statement": "Section Six, page seventeen of the fixed third version, proposes the strict general-density upper bound as the right inequality in Equation Eighty-six."
+        },
+        "dependencies": "The formulation relies on the moment definition on page seventeen, the zero-field definitions and transition characterization in Section One, and the density convention used to express expectations as integrals.",
+        "domains": "The state parameter and transition parameter are real. The weight law has a Lebesgue density on the positive reals, and the moment index is a natural number.",
+        "evidence": {
+          "audit_sha256": "ed3dc86f4afa4e0f948ebf6e8c2113326040faf6f00708b1d7cd4f1bf4f2f0b1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f87e740333c52579738525ba640bcc3425fc52c8172391cd000f0c58e90be1f2"
+        },
+        "nonvacuity": "The paper’s Pareto examples with exponent six have finite fourth moment and satisfy the stated curvature and positive-root conditions. Appendix B evaluates the transition parameter for one such exponent and state parameter six.",
+        "preparer": "site-publication-70a9b2b111094bd8d4efe200eb1af2a2ba7b0703",
+        "reviewer": "site-review-OVCsZDezjjycN2MJeXBBbIMSd1Fsj3gSHlgk50fuzhQ",
+        "source_sha256": "84cc187cdb3152f56c3ad450e4bf972d119c539e4ebd21ce113ef0b9745cfba1",
+        "target_digest": "85ff88f2327fdfd67b98706721095ae3c8a5dc7c6b399cba533df4e725cfad44"
+      },
       "source": {
         "authors": [
           "A. J. E. M. Janssen"
@@ -34,7 +58,7 @@
         "revision": "70a9b2b111094bd8d4efe200eb1af2a2ba7b0703",
         "sha256": "84cc187cdb3152f56c3ad450e4bf972d119c539e4ebd21ce113ef0b9745cfba1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "85ff88f2327fdfd67b98706721095ae3c8a5dc7c6b399cba533df4e725cfad44"
     }
   }
